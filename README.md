@@ -11,7 +11,7 @@ The two example files in `examples/` were made by LibreOffice and read back by `
 ## Install
 
 ```sh
-python3 -m pip install git+https://github.com/botyoiu852/lumio-doc2md
+python3 -m pip install git+https://github.com/lumiocraft/lumio-doc2md
 ```
 
 Or from a checkout:
