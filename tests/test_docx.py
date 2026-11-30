@@ -64,3 +64,24 @@ class DocxTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class JoinBlocksTests(unittest.TestCase):
+    def test_consecutive_list_items_are_not_split_by_blank_lines(self):
+        from doc2md.docx import _join_blocks
+
+        text = _join_blocks(
+            [
+                ("paragraph", "## Steps"),
+                ("list", "- one"),
+                ("list", "- two"),
+                ("paragraph", "Done."),
+            ]
+        )
+        self.assertEqual(text, "## Steps\n\n- one\n- two\n\nDone.\n")
+
+    def test_a_table_stays_separated_from_surrounding_text(self):
+        from doc2md.docx import _join_blocks
+
+        text = _join_blocks([("paragraph", "Intro"), ("paragraph", "| a |\n| --- |"), ("paragraph", "Outro")])
+        self.assertEqual(text, "Intro\n\n| a |\n| --- |\n\nOutro\n")

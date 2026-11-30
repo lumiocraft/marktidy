@@ -4,6 +4,10 @@ Turn Word, Excel and PowerPoint files into Markdown, with no dependencies.
 
 Office documents are zipped XML. Most converters pull in a stack of libraries to read them; `doc2md` reads the zip and the XML itself, so it installs in a second and runs anywhere Python runs. Word headings become `#` headings, lists become `-` items, tables become Markdown tables, Excel sheets become one table each, and slides become sections.
 
+![doc2md converting a Word file and an Excel sheet to Markdown](docs/terminal.png)
+
+The two example files in `examples/` were made by LibreOffice and read back by `doc2md`; that is the run in the screenshot.
+
 ## Install
 
 ```sh
@@ -30,23 +34,28 @@ doc2md report.docx --overwrite    # replace an existing .md
 Real output. These files were made by LibreOffice, then read back:
 
 ```
-$ doc2md notes.docx scores.xlsx --stdout
-Lumio notes
+$ doc2md examples/notes.docx examples/scores.xlsx --stdout
+# Lumio notes
 
 This is an intro paragraph with some text.
 
-Heading two
+## Heading two
 
-First point
+- First point
+- Second point with bold text
 
-Second point
+| Task | Owner |
+| --- | --- |
+| Ship release | Lumio |
+| Write docs | Ahmed |
 
 ## scores
 
-| Name | Score |
-| --- | --- |
-| Ada | 10 |
-| Linus | 7 |
+| Team | Points | Status |
+| --- | --- | --- |
+| Lumio | 42 | Done |
+| Ahmed | 17 | In progress |
+| Nadia | 9 | Blocked |
 ```
 
 ## What it converts

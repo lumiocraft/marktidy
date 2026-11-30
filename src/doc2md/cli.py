@@ -39,6 +39,7 @@ def main(argv=None):
     args = build_parser().parse_args(argv)
     failures = 0
     skipped = 0
+    printed = False
     for path in args.files:
         suffix = os.path.splitext(path)[1].lower()
         converter = CONVERTERS.get(suffix)
@@ -53,7 +54,10 @@ def main(argv=None):
             failures += 1
             continue
         if args.stdout:
+            if printed:
+                sys.stdout.write("\n")
             sys.stdout.write(markdown)
+            printed = True
             continue
         target = os.path.join(args.out, os.path.basename(path)) if args.out else path
         target = os.path.splitext(target)[0] + ".md"

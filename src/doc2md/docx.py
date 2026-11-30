@@ -58,7 +58,7 @@ def to_markdown(path):
         body = document.find(W + "body")
         if body is None:
             return ""
-        lines = []
+        blocks = []
         for element in body:
             if element.tag == W + "p":
                 text = collapse(paragraph_text(element, W + "t"))
@@ -66,15 +66,30 @@ def to_markdown(path):
                     continue
                 style = _style(element)
                 if style in HEADING_STYLES:
-                    lines.append("%s %s" % (HEADING_STYLES[style], text))
+                    blocks.append(("paragraph", "%s %s" % (HEADING_STYLES[style], text)))
                 elif _is_list_item(element):
-                    lines.append("- %s" % text)
+                    blocks.append(("list", "- %s" % text))
                 else:
-                    lines.append(text)
-                lines.append("")
+                    blocks.append(("paragraph", text))
             elif element.tag == W + "tbl":
                 table = _render_table(_table_rows(element))
                 if table:
-                    lines.extend(table)
-                    lines.append("")
-        return "\n".join(lines).strip() + "\n"
+                    blocks.append(("paragraph", "\n".join(table)))
+        return _join_blocks(blocks)
+
+
+def _join_blocks(blocks):
+    """Blank line between blocks, except between consecutive list items.
+
+    A loose list (a blank line between every item) is valid Markdown but noisy,
+    so consecutive items stay together and the list as a whole is separated
+    from the paragraphs around it.
+    """
+    out = []
+    previous = None
+    for kind, text in blocks:
+        if out and not (kind == "list" and previous == "list"):
+            out.append("")
+        out.append(text)
+        previous = kind
+    return "\n".join(out).strip() + "\n"
