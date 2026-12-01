@@ -3,8 +3,8 @@ import shutil
 import tempfile
 import unittest
 
-from doc2md.ooxml import DocumentError
-from doc2md.pptx import to_markdown
+from markwright.ooxml import DocumentError
+from markwright.pptx import to_markdown
 from tests.builders import make_pptx
 
 

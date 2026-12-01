@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 
-from doc2md import cli
+from markwright import cli
 from tests.builders import make_docx, make_pptx, paragraph
 
 

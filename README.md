@@ -1,23 +1,23 @@
-# doc2md
+# markwright
 
 Turn Word, Excel and PowerPoint files into Markdown, with no dependencies.
 
-Office documents are zipped XML. Most converters pull in a stack of libraries to read them; `doc2md` reads the zip and the XML itself, so it installs in a second and runs anywhere Python runs. Word headings become `#` headings, lists become `-` items, tables become Markdown tables, Excel sheets become one table each, and slides become sections.
+Office documents are zipped XML. Most converters pull in a stack of libraries to read them; `markwright` reads the zip and the XML itself, so it installs in a second and runs anywhere Python runs. Word headings become `#` headings, lists become `-` items, tables become Markdown tables, Excel sheets become one table each, and slides become sections.
 
-![doc2md converting a Word file and an Excel sheet to Markdown](docs/terminal.png)
+![markwright converting a Word file and an Excel sheet to Markdown](docs/terminal.png)
 
-The two example files in `examples/` were made by LibreOffice and read back by `doc2md`; that is the run in the screenshot.
+The two example files in `examples/` were made by LibreOffice and read back by `markwright`; that is the run in the screenshot.
 
 ## Install
 
 ```sh
-python3 -m pip install git+https://github.com/lumiocraft/lumio-doc2md
+python3 -m pip install git+https://github.com/lumiocraft/lumio-markwright
 ```
 
 Or from a checkout:
 
 ```sh
-PYTHONPATH=src python3 -m doc2md report.docx --stdout
+PYTHONPATH=src python3 -m markwright report.docx --stdout
 ```
 
 Python 3.8 or newer. Nothing outside the standard library.
@@ -25,16 +25,16 @@ Python 3.8 or newer. Nothing outside the standard library.
 ## Use
 
 ```sh
-doc2md notes.docx                 # writes notes.md next to it
-doc2md report.docx --stdout       # print instead
-doc2md *.docx *.xlsx --out md/    # write everything into md/
-doc2md report.docx --overwrite    # replace an existing .md
+markwright notes.docx                 # writes notes.md next to it
+markwright report.docx --stdout       # print instead
+markwright *.docx *.xlsx --out md/    # write everything into md/
+markwright report.docx --overwrite    # replace an existing .md
 ```
 
 Real output. These files were made by LibreOffice, then read back:
 
 ```
-$ doc2md examples/notes.docx examples/scores.xlsx --stdout
+$ markwright examples/notes.docx examples/scores.xlsx --stdout
 # Lumio notes
 
 This is an intro paragraph with some text.

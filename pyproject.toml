@@ -3,7 +3,7 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "doc2md"
+name = "markwright"
 version = "0.1.0"
 description = "Turn Word, Excel and PowerPoint files into Markdown with no dependencies"
 readme = "README.md"
@@ -19,11 +19,11 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/lumiocraft/lumio-doc2md"
-Issues = "https://github.com/lumiocraft/lumio-doc2md/issues"
+Homepage = "https://github.com/lumiocraft/lumio-markwright"
+Issues = "https://github.com/lumiocraft/lumio-markwright/issues"
 
 [project.scripts]
-doc2md = "doc2md.cli:main"
+markwright = "markwright.cli:main"
 
 [tool.setuptools]
 package-dir = { "" = "src" }
