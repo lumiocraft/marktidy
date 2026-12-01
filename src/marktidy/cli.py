@@ -21,7 +21,7 @@ EPILOG = """exit codes:
 
 def build_parser():
     parser = argparse.ArgumentParser(
-        prog="markwright",
+        prog="marktidy",
         description=DESCRIPTION,
         epilog=EPILOG,
         formatter_class=argparse.RawDescriptionHelpFormatter,
@@ -31,7 +31,7 @@ def build_parser():
     parser.add_argument("--stdout", action="store_true", help="print the Markdown instead of writing files")
     parser.add_argument("--overwrite", action="store_true", help="replace an existing .md file")
     parser.add_argument("--strict", action="store_true", help="exit 1 when a file is skipped for its type")
-    parser.add_argument("--version", action="version", version="markwright " + __version__)
+    parser.add_argument("--version", action="version", version="marktidy " + __version__)
     return parser
 
 
@@ -44,13 +44,13 @@ def main(argv=None):
         suffix = os.path.splitext(path)[1].lower()
         converter = CONVERTERS.get(suffix)
         if converter is None:
-            sys.stderr.write("markwright: skipping %s: only .docx, .xlsx and .pptx are supported\n" % path)
+            sys.stderr.write("marktidy: skipping %s: only .docx, .xlsx and .pptx are supported\n" % path)
             skipped += 1
             continue
         try:
             markdown = converter(path)
         except DocumentError as error:
-            sys.stderr.write("markwright: %s\n" % error)
+            sys.stderr.write("marktidy: %s\n" % error)
             failures += 1
             continue
         if args.stdout:
@@ -62,7 +62,7 @@ def main(argv=None):
         target = os.path.join(args.out, os.path.basename(path)) if args.out else path
         target = os.path.splitext(target)[0] + ".md"
         if os.path.exists(target) and not args.overwrite:
-            sys.stderr.write("markwright: %s exists, use --overwrite\n" % target)
+            sys.stderr.write("marktidy: %s exists, use --overwrite\n" % target)
             failures += 1
             continue
         if args.out:

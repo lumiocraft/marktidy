@@ -3,7 +3,7 @@ import shutil
 import tempfile
 import unittest
 
-from markwright.xlsx import to_markdown
+from marktidy.xlsx import to_markdown
 from tests.builders import make_xlsx
 
 
