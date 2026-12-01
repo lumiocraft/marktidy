@@ -11,7 +11,7 @@ The two example files in `examples/` were made by LibreOffice and read back by `
 ## Install
 
 ```sh
-python3 -m pip install git+https://github.com/lumiocraft/lumio-marktidy
+python3 -m pip install git+https://github.com/lumiocraft/marktidy
 ```
 
 Or from a checkout:

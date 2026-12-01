@@ -19,8 +19,8 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/lumiocraft/lumio-marktidy"
-Issues = "https://github.com/lumiocraft/lumio-marktidy/issues"
+Homepage = "https://github.com/lumiocraft/marktidy"
+Issues = "https://github.com/lumiocraft/marktidy/issues"
 
 [project.scripts]
 marktidy = "marktidy.cli:main"
