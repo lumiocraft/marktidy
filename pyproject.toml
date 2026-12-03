@@ -9,7 +9,7 @@ description = "Turn Word, Excel and PowerPoint files into Markdown with no depen
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "MIT" }
-authors = [{ name = "Lumio" }]
+authors = [{ name = "Lumiocraft" }]
 keywords = ["markdown", "docx", "xlsx", "pptx", "converter", "cli", "office"]
 classifiers = [
   "Programming Language :: Python :: 3",
