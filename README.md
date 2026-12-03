@@ -112,7 +112,7 @@ This is an intro paragraph with some text.
 PYTHONPATH=src python3 -m unittest discover -s tests -v
 ```
 
-17 tests. The Office fixtures are built byte by byte in `tests/builders.py`, so the readers are tested against the real zip layout. The README example was also checked against files produced by LibreOffice.
+19 tests. The Office fixtures are built byte by byte in `tests/builders.py`, so the readers are tested against the real zip layout. The README example was also checked against files produced by LibreOffice.
 
 ## License
 
